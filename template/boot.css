@@ -91,7 +91,7 @@
 
 .boot-progress {
   display: grid;
-  grid-template-columns: 3ch min(49vw, 170px) 3ch;
+  grid-template-columns: 4ch min(49vw, 170px) 4ch;
   align-items: center;
   column-gap: 9px;
   color: #ffe3ba;

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101b1b">
+<meta name="description" content="猫灯杂货铺，注意力全在你的人工智能作品档案。">
+<title>猫灯杂货铺 · AI 作品集</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="./" aria-label="猫灯杂货铺"><span class="logo">灯</span><span>猫灯杂货铺<small>CATLAMP GENERAL STORE</small></span></a>
+<nav aria-label="主导航"><a href="#works">作品</a><button id="letter" type="button">来信</button><a id="version-link" href="./mobile/">手机版</a></nav>
+</header>
+<main>
+<section class="hero" aria-labelledby="greeting">
+<div class="intro"><p class="eyebrow">AI PROJECT ARCHIVE</p><h1 id="greeting">猫灯<br class="desktop-break">杂货铺<span>.</span></h1><p class="lead">注意力全在你的人工智能作品集。<br>从货架挑一件，看看它是怎么做的。</p><a class="primary" href="#works">浏览作品 <span aria-hidden="true">↘</span></a></div>
+<div class="scene">
+<canvas id="island" aria-label="可拖动旋转的三维猫灯小店"></canvas>
+<p id="scene-message" role="status" hidden>当前设备无法打开三维场景，可以继续浏览作品。</p>
+<div class="scene-controls"><button type="button" id="light" aria-pressed="false">切换昼夜</button><button type="button" id="weather" aria-pressed="true">停雪</button><button type="button" id="reset-view">复位</button></div>
+<p class="scene-hint">拖动旋转 · 点击店前的小猫</p>
+</div>
+</section>
+<section id="works" class="archive" aria-labelledby="archive-heading">
+<header><div><p class="eyebrow">THE SHELF</p><h2 id="archive-heading">作品货架</h2></div><label class="search"><span class="sr">搜索作品</span><input id="search" type="search" placeholder="搜索作品名称或关键词"></label></header>
+<div class="categories" id="categories" aria-label="分类"></div>
+<p id="match-count" role="status" class="match-count"></p>
+<div id="projects" class="projects"></div>
+</section>
+</main>
+<footer><span>猫灯杂货铺</span><span>注意力全在你 · Attention Is All You Need</span></footer>
+<dialog id="dialog"><button id="close" type="button" aria-label="关闭">×</button><div id="story"></div></dialog>
+</body>
+</html>

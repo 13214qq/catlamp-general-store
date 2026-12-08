@@ -1,37 +1,158 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-edition="browser-template">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101b1b">
-<meta name="description" content="猫灯杂货铺，注意力全在你的人工智能作品档案。">
-<title>猫灯杂货铺 · AI 作品集</title>
-<link rel="stylesheet" href="../style.css">
-<script type="module" src="../app.js"></script>
-</head>
-<body class="template-edition" data-edition="template">
-<header class="top">
-<a class="brand" href="./" aria-label="猫灯杂货铺"><span class="logo">灯</span><span>猫灯杂货铺<small>CATLAMP GENERAL STORE</small></span></a>
-<nav aria-label="主导航"><a href="#works">作品</a><button id="letter" type="button">来信</button><a id="version-link" href="./mobile/">手机版</a></nav>
-</header>
-<main>
-<section class="hero" aria-labelledby="greeting">
-<div class="intro"><p class="eyebrow">AI PROJECT ARCHIVE</p><h1 id="greeting">猫灯<br class="desktop-break">杂货铺<span>.</span></h1><p class="lead">注意力全在你的人工智能作品集。<br>从货架挑一件，看看它是怎么做的。</p><a class="primary" href="#works">浏览作品 <span aria-hidden="true">↘</span></a></div>
-<div class="scene">
-<canvas id="island" aria-label="可拖动旋转的三维猫灯小店"></canvas>
-<p id="scene-message" role="status" hidden>当前设备无法打开三维场景，可以继续浏览作品。</p>
-<div class="scene-controls"><button type="button" id="light" aria-pressed="false">切换昼夜</button><button type="button" id="weather" aria-pressed="true">停雪</button><button type="button" id="reset-view">复位</button></div>
-<p class="scene-hint">拖动旋转 · 点击店前的小猫</p>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#111319" />
+<title>猫灯杂货铺 · 空白模板</title>
+<link rel="stylesheet" href="./fonts/fonts.css" />
+  <script type="module" crossorigin src="./assets/index-d_D7xoXl.js?v=catlamp-final-4"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-Bi7HriD7.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-BL54fggD.css">
+<link rel="stylesheet" href="./restock.css?v=2">
+<link rel="stylesheet" href="./project-board.css?v=product-rail-4">
+<link rel="stylesheet" href="./scene-interactions.css?v=7">
+<link rel="stylesheet" href="./profile-letter.css">
+<link rel="stylesheet" href="./catlamp-moments.css?v=2">
+<link rel="stylesheet" href="./portfolio-controls.css">
+<link rel="stylesheet" href="./scene-explorer.css">
+<link rel="stylesheet" href="./boot.css?v=window-2"><style>#picker .pk-empty{opacity:.42;cursor:default}#picker .pk-empty:hover{border-color:rgba(237,231,220,.12);background:transparent}#picker .pk-price{font-size:10px}</style></head>
+<body>
+<canvas id="stage" aria-label="自动作品机场景，可拖动进行360度旋转，查看顶部和底部"></canvas>
+
+<div id="vignette"></div>
+
+<!-- 加载 -->
+<div id="boot">
+  <div class="boot-window">
+    <div class="boot-portrait">
+      <picture>
+        <source media="(prefers-reduced-motion: no-preference)" srcset="./media/catlamp-loop.webp" type="image/webp" />
+        <img class="boot-cat" src="./media/catlamp-still.webp" alt="窗边伸爪拨动发光硬币的灰白猫" width="432" height="432" />
+      </picture>
+    </div>
+    <h1 class="boot-mark" id="boot-mark">猫灯杂货铺</h1>
+    <div class="boot-status">
+      <div class="boot-progress" role="progressbar" aria-label="商铺加载进度" aria-valuenow="8">
+        <div class="boot-bar" id="boot-bar" aria-hidden="true"><i></i></div>
+        <span id="boot-percent" aria-hidden="true">8%</span>
+      </div>
+      <div class="boot-note" id="boot-note" role="status">正在进入商铺…</div>
+      <button id="bootRetry" class="boot-retry hidden" type="button">重新加载</button>
+    </div>
+  </div>
 </div>
-</section>
-<section id="works" class="archive" aria-labelledby="archive-heading">
-<header><div><p class="eyebrow">THE SHELF</p><h2 id="archive-heading">作品货架</h2></div><label class="search"><span class="sr">搜索作品</span><input id="search" type="search" placeholder="搜索作品名称或关键词"></label></header>
-<div class="categories" id="categories" aria-label="分类"></div>
-<p id="match-count" role="status" class="match-count"></p>
-<div id="projects" class="projects"></div>
-</section>
-</main>
-<footer><span>猫灯杂货铺</span><span>注意力全在你 · Attention Is All You Need</span></footer>
-<dialog id="dialog"><button id="close" type="button" aria-label="关闭">×</button><div id="story"></div></dialog>
+
+<!-- 蜡笔提示层：整个站点唯一的提示语言 -->
+<div id="prompts">
+  <canvas class="prompt" id="pStart"></canvas>
+  <canvas class="prompt" id="pCoin"></canvas>
+  <canvas class="prompt" id="pWork"></canvas>
+  <canvas class="prompt" id="pLetter"></canvas>
+  <canvas class="prompt" id="pSelect"></canvas>
+  <canvas class="prompt" id="pSwitch"></canvas>
+</div>
+
+<!-- 3D 商品下方的介绍框 -->
+<section id="heroCard" class="hidden" aria-label="项目介绍"></section>
+
+<!-- 顶栏 -->
+<header id="topbar">
+  <div id="brand">
+    <!-- 5 × 5 点阵：五类 × 五件，两个点被点亮 -->
+    <button id="scene-reset" type="button" aria-label="重置场景并重播开场 / Restart scene" title="重置场景 · Restart" disabled>
+    <svg id="brand-mark" class="brand-mark" width="26" height="26" viewBox="0 0 26 26" role="img" aria-label="AI PROJECT ARCHIVE">
+      <g fill="var(--ink)" opacity=".18">
+        <circle cx="8" cy="3" r="1.6" /><circle cx="13" cy="3" r="1.6" /><circle cx="18" cy="3" r="1.6" /><circle cx="23" cy="3" r="1.6" />
+        <circle cx="3" cy="8" r="1.6" /><circle cx="8" cy="8" r="1.6" /><circle cx="13" cy="8" r="1.6" /><circle cx="18" cy="8" r="1.6" /><circle cx="23" cy="8" r="1.6" />
+        <circle cx="3" cy="13" r="1.6" /><circle cx="8" cy="13" r="1.6" /><circle cx="13" cy="13" r="1.6" /><circle cx="18" cy="13" r="1.6" /><circle cx="23" cy="13" r="1.6" />
+        <circle cx="3" cy="18" r="1.6" /><circle cx="8" cy="18" r="1.6" /><circle cx="13" cy="18" r="1.6" /><circle cx="18" cy="18" r="1.6" /><circle cx="23" cy="18" r="1.6" />
+        <circle cx="3" cy="23" r="1.6" /><circle cx="8" cy="23" r="1.6" /><circle cx="13" cy="23" r="1.6" /><circle cx="18" cy="23" r="1.6" />
+      </g>
+      <g fill="var(--accent)">
+        <circle cx="3" cy="3" r="1.6" /><circle cx="23" cy="23" r="1.6" />
+      </g>
+    </svg>
+    </button>
+    <div id="brand-text">
+      <div class="brand-cn">猫灯杂货铺</div>
+      <div class="brand-sub">CATLAMP GENERAL STORE</div>
+    </div>
+  </div>
+
+  <nav id="nav" aria-label="主导航">
+    <button class="nav-link" type="button" data-nav="home">Home</button>
+    <button class="nav-link" type="button" data-nav="works">Works</button>
+    <button class="nav-link" type="button" data-nav="profile">Profile</button>
+  </nav>
+</header>
+
+<!-- 返回：左下角一个极简的箭头 -->
+<button id="nav-back" class="nav-back" type="button" aria-label="返回" title="返回">
+  <span class="nb-arrow">←</span><span class="nb-text">Back</span>
+</button>
+
+<!-- 请选择作品 -->
+<aside id="picker" class="hidden" aria-hidden="true">
+  <div class="pk-head" id="pk-head">
+    <h2 class="pk-title">作品<span class="pk-en pk-title-en">Works</span></h2>
+    <div class="pk-sub" id="pk-sub">点击选择一件作品 / PICK ONE</div>
+    <button class="pk-close" id="pk-close" type="button" data-close="picker" aria-label="关闭">×</button>
+  </div>
+
+  <div class="pk-rows" id="pk-rows"></div>
+
+  <div class="pk-foot" id="pk-foot">其他货位尚未上架作品</div>
+</aside>
+
+<!-- 作品浏览 -->
+<div id="slides" class="hidden" aria-hidden="true">
+  <button class="sl-arrow" id="sl-prev" type="button" aria-label="上一件"><svg viewBox="0 0 48 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M41 19 Q26 23 8 20 M18 8 L7 20 20 31"/><path d="M40 22 Q24 24 9 21" opacity=".35" stroke-width="1"/></g></svg></button>
+  <button class="sl-arrow" id="sl-next" type="button" aria-label="下一件"><svg viewBox="0 0 48 40" aria-hidden="true"><g transform="translate(48 0) scale(-1 1)" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M41 19 Q26 23 8 20 M18 8 L7 20 20 31"/><path d="M40 22 Q24 24 9 21" opacity=".35" stroke-width="1"/></g></svg></button>
+  <button class="sl-close" id="sl-close" type="button" data-close="slides" aria-label="关闭">×</button>
+
+  <div class="sl-stage" id="sl-stage">
+    <article id="projectBoard" aria-label="项目介绍"></article>
+    <img class="sl-img" id="sl-img" alt="作品预览" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
+  </div>
+
+  <div class="sl-meta" id="sl-meta">
+    <span class="sl-title">作品标题</span>
+    <span class="sl-en">WORK TITLE</span>
+    <span class="sl-info">2026 · THREE.JS</span>
+  </div>
+
+  <div class="sl-dots" id="sl-dots">
+    <button class="sl-dot is-on" type="button" aria-label="第 1 件"></button>
+    <button class="sl-dot" type="button" aria-label="第 2 件"></button>
+    <button class="sl-dot" type="button" aria-label="第 3 件"></button>
+    <button class="sl-dot" type="button" aria-label="第 4 件"></button>
+    <button class="sl-dot" type="button" aria-label="第 5 件"></button>
+  </div>
+</div>
+
+<!-- 个人信息 -->
+<aside id="profile" class="hidden" aria-hidden="true">
+  <button class="pf-close" id="pf-close" type="button" data-close="profile" aria-label="关闭">×</button>
+  <div class="pf-head" id="pf-head">差出人 · Sender</div>
+  <h2 class="pf-name" id="pf-name"></h2>
+  <div class="pf-meta">
+    <div class="pf-role" id="pf-role"></div>
+    <button class="pf-edit" id="editProfileFromLetter" type="button" hidden>编辑来信</button>
+  </div>
+  <div class="pf-body" id="pf-body"></div>
+  <div class="pf-foot">
+    <ul class="pf-links" id="pf-links"></ul>
+    <img class="pf-cat" id="pf-cat" src="./media/catlamp-still.webp" alt="猫灯杂货铺的灰白猫" loading="lazy" />
+  </div>
+</aside>
+
+<!-- 轻提示 -->
+<div id="toast" class="hidden"></div>
+
+
+
+
+
 </body>
 </html>

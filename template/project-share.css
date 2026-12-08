@@ -1,0 +1,19 @@
+:root {
+  color-scheme: dark;
+  --font: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --ink: #f2e9dc;
+}
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: radial-gradient(ellipse at 70% 0%, #252d45, #101520 62%);
+  color: var(--ink);
+  font: 16px/1.75 var(--font);
+}
+.shared-project { width: min(720px, calc(100% - 32px)); margin: clamp(28px, 8vh, 84px) auto 28px; }
+.shared-home { color: #ebbd78; text-decoration: none; }
+.shared-card { margin-top: 16px; padding: clamp(20px, 5vw, 42px); border: 1px solid #e7d2af36; border-radius: 6px; background: #11141e; }
+.shared-card h1 { margin: 0; font-size: clamp(24px, 5vw, 38px); line-height: 1.4; overflow-wrap: anywhere; }
+.shared-meta { color: #cdbca7; font-size: 13px; }
+.shared-details { white-space: pre-wrap; overflow-wrap: anywhere; }
+.shared-cover { display: block; width: 100%; max-height: 340px; object-fit: contain; margin: 20px 0; border-radius: 4px; background: #0d1119; }

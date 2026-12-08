@@ -2,7 +2,7 @@ import {mountProjectRunner} from "./runner-ui.js";
 import {mountControls,preferences} from "./portfolio-controls.js";
 import {createPageEditor} from "./page-editor.js";
 import {playHatchSound as hatchSound} from "./hatch-audio.js";
-import {portfolioRequest,isTemplate,isBrowserTemplate} from "./portfolio-edition.js";
+import {portfolioRequest,isTemplate,isBrowserTemplate,isPublicShowcase} from "./portfolio-edition.js";
 const playHatchSound=kind=>hatchSound(kind,preferences.effects);
 
 export function mountRestock(bridge) {
@@ -12,8 +12,10 @@ export function mountRestock(bridge) {
   if(text!==undefined)element.textContent=text;
   return element;
  };
- const rearButton=node('button','nav-link','上货');
- rearButton.id='restockRear';rearButton.type='button';rearButton.title='转到背面补货';
+ const rearLabel=isPublicShowcase?'背面':'上货';
+ const rearHint=isPublicShowcase?'查看作品机背面':'转到背面补货';
+ const rearButton=node('button','nav-link',rearLabel);
+ rearButton.id='restockRear';rearButton.type='button';rearButton.title=rearHint;
  document.querySelector('#nav').append(rearButton);
  const serviceButton=node('button','nav-link','检修');
  serviceButton.type='button';serviceButton.id='restockService';serviceButton.hidden=true;
@@ -24,16 +26,18 @@ export function mountRestock(bridge) {
  crank.setAttribute('aria-label','转动货道手柄');
  document.body.append(crank);
  const dialog=node('dialog','restock-dialog');dialog.id='restockEditor';
+ if(isPublicShowcase)dialog.classList.add('restock-readonly');
  const heading=node('div','restock-heading');
  const headingCopy=node('div');
- headingCopy.append(node('small','restock-kicker','BACK OF THE MACHINE / RESTOCK'),node('h2','','给作品机上货'));
+ headingCopy.append(node('small','restock-kicker','BACK OF THE MACHINE'),node('h2','',isPublicShowcase?'货位一览':'给作品机上货'));
  const close=node('button','restock-close','×');close.type='button';close.setAttribute('aria-label','关闭补货舱');
  heading.append(headingCopy,close);dialog.append(heading);
  const layout=node('div','restock-layout');
  const inventory=node('aside','restock-inventory');
- inventory.append(node('p','restock-instruction','先选择一个货位。已上架的货位可以编辑或下架。'));
+ inventory.append(node('p','restock-instruction',isPublicShowcase?'查看五层货架上的作品。':'先选择一个货位。已上架的货位可以编辑或下架。'));
  const slotGrid=node('div','restock-slots');inventory.append(slotGrid);
  const form=node('form','restock-form');form.id='restockForm';
+ form.hidden=isPublicShowcase;
  const slotTitle=node('h3');slotTitle.id='restockSlotTitle';
  form.append(slotTitle);
  const fields={};
@@ -149,7 +153,7 @@ export function mountRestock(bridge) {
    button.setAttribute('aria-pressed',String(code===selected));
    button.querySelector('small').textContent=project?.published?project.title:project?.title?'草稿':'空货位';
    button.title=project?.title||'空货位';
-   button.disabled=busy;
+   button.disabled=busy||isPublicShowcase;
   }
  }
  function updateLaunchFields(){
@@ -267,7 +271,7 @@ export function mountRestock(bridge) {
   });
  }
  dialog.addEventListener('close',closeHatch);
- window.addEventListener('portfolio:leave-rear',()=>{++doorSequence;rear=false;serviceOpen=false;doorOpening=false;bridge.service(false);crank.hidden=true;serviceButton.hidden=true;serviceButton.textContent='检修';rearButton.disabled=busy;rearButton.textContent='上货';rearButton.title='转到背面补货';rearButton.dataset.lock='locked';if(dialog.open&&!busy)dialog.close();});
+ window.addEventListener('portfolio:leave-rear',()=>{++doorSequence;rear=false;serviceOpen=false;doorOpening=false;bridge.service(false);crank.hidden=true;serviceButton.hidden=true;serviceButton.textContent='检修';rearButton.disabled=busy;rearButton.textContent=rearLabel;rearButton.title=rearHint;rearButton.dataset.lock='locked';if(dialog.open&&!busy)dialog.close();});
  document.addEventListener('keydown',event=>{
   if(dialog.open)event.stopImmediatePropagation();
  },true);

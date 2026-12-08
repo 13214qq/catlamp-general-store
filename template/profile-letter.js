@@ -1,8 +1,15 @@
 import {portfolioRequest,isTemplate} from './portfolio-edition.js';
 
-export const authorName = '';
-export const authorEnglish = '';
-const defaultLetter = {name:'',role:'',intro:'',interests:'',method:'',shop:'',closing:'',email:'',github:''};
+export const authorName = '注意力全在你';
+export const authorEnglish = 'Attention Is All You Need';
+const defaultLetter = {
+ name:authorName,role:'人工智能专业 · 从模型到应用',
+ intro:'欢迎来到猫灯杂货铺。这里收藏着我在人工智能方向的探索，也记录着把想法一步步做成可交互应用的过程。',
+ interests:'我在学人工智能，对强化学习、多模态交互和 AI 应用尤其感兴趣。我想知道，同样一道任务，换一种数据、模型或交互方式，结果会差多少。',
+ method:'做项目时，我习惯从一个具体问题开始，先做出能跑的版本，再用数据和实验检查它在哪些情况下好用、哪些地方还会出错。',
+ shop:'这台自动贩卖机本身也是一件作品。投币、选一件商品，打开后可以先看项目介绍，再亲手试用。右边的邮箱，是我留给来访者的一封信。',
+ closing:'谢谢你停下来读这封信，也欢迎你去货架上挑一件感兴趣的作品。',email:'',github:'',
+};
 export const profileDefaults = isTemplate
  ? Object.fromEntries(Object.keys(defaultLetter).map(field=>[field,'']))
  : defaultLetter;

@@ -1,7 +1,27 @@
 import {projectActions} from './project-actions.js';
 import {isTemplate} from './portfolio-edition.js';
 
-const content = {};
+const content = {
+ A1: {
+  headings: ['研究背景', '项目实现', '展示内容'],
+  visual: ['研究输入', '交互界面', '结果报告'],
+  caption: '科研工具原型 · 人工智能工程',
+  image: './media/project-preview.webp',
+ },
+ A2: {
+  headings: ['检索目标', '评测方法', '排序效果'],
+  visual: ['双路检索', 'RRF 融合', '精排与拒答'],
+  caption: '70 篇文档 · 136 个文本块 · 20 条评测问题',
+  image: './media/retrieval-preview.webp',
+  result: '15 条可回答问题中，混合检索加精排的 MRR@5 为 0.8222，单独使用稠密检索为 0.6778。',
+ },
+ C1: {
+  headings: ['实验场景', '交互流程', '分析界面'],
+  visual: ['选择器材', '模拟实验', '查看分析'],
+  caption: '虚拟实验台 · 界面预览',
+  image: './media/chemistry-preview.webp',
+ },
+};
 
 export function renderProjectBoard(board, work, isCurrent) {
  const data = isTemplate ? undefined : content[work.sourceCode||work.code];

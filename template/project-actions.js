@@ -1,7 +1,9 @@
-import {editionPath,isBrowserTemplate} from './portfolio-edition.js';
+import {editionPath,isBrowserTemplate,isPublicShowcase} from './portfolio-edition.js';
 
 export function projectLink(code) {
- const url = isBrowserTemplate
+ const url = isPublicShowcase
+  ? new URL('../project-share.html',import.meta.url)
+  : isBrowserTemplate
   ? new URL('./project-share.html',document.baseURI)
   : new URL(editionPath+'/project-share.html',location.origin);
  url.searchParams.set('project', code);

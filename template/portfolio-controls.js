@@ -1,6 +1,6 @@
 import {loadProfile,profileDefaults} from './profile-letter.js';
 import {renderProjectBoard} from './project-board.js?v=visual-2';
-import {portfolioRequest,editionStorageKey,isTemplate,isBrowserTemplate} from './portfolio-edition.js';
+import {portfolioRequest,editionStorageKey,isTemplate,isBrowserTemplate,isPublicShowcase} from './portfolio-edition.js';
 
 export const preferences={quality:'auto',effects:.7,music:.6,weather:'auto'};
 try{Object.assign(preferences,JSON.parse(localStorage.getItem(editionStorageKey('portfolio-preferences'))||'{}'));}catch{}
@@ -67,7 +67,8 @@ export function mountControls(bridge){
  let revision=0;
  const editorButton=make('button','个人介绍',document.querySelector('.restock-heading'));editorButton.type='button';editorButton.className='restock-secondary';editorButton.id='editProfile';
  const letterEditor=document.querySelector('#editProfileFromLetter');
- letterEditor.hidden=false;
+ letterEditor.hidden=isPublicShowcase;
+ editorButton.hidden=isPublicShowcase;
  letterEditor.onclick=editorButton.onclick=async()=>{
   if(profile.open)return;
   notice.textContent='';
@@ -197,6 +198,7 @@ export function mountControls(bridge){
  const board=make('article',null,preview);board.className='preview-board';
  const previewButton=make('button','预览介绍页',document.querySelector('#restockForm .restock-actions'));
  previewButton.type='button';previewButton.className='restock-secondary';previewButton.id='restockPreview';
+ previewButton.hidden=isPublicShowcase;
  previewButton.onclick=()=>{
   const form=document.querySelector('#restockForm');
   if(!form.reportValidity())return;
